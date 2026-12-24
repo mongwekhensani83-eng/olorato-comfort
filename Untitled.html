@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little Comfort for Olorato ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #fce4ec, #eee5ff, #fff1e6);
+    color: #684b68;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
+    position: relative;
+}
+
+.card {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px 28px;
+    background: rgba(255,255,255,0.78);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 28px;
+    box-shadow: 0 15px 45px rgba(130,90,140,0.15);
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-hearts {
+    font-size: 25px;
+    letter-spacing: 8px;
+}
+
+h1 {
+    font-size: 37px;
+    color: #bd709d;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #987b9b;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.flower {
+    font-size: 42px;
+    margin: 12px 0;
+}
+
+.message {
+    background: rgba(252,228,236,0.55);
+    padding: 28px 22px;
+    border-radius: 20px;
+    line-height: 2;
+    font-size: 17px;
+    letter-spacing: 0.3px;
+    color: #70546d;
+}
+
+.message p {
+    margin: 0;
+}
+
+.signature {
+    margin-top: 25px;
+    font-size: 19px;
+    color: #bb7199;
+    font-style: italic;
+}
+
+button {
+    margin-top: 25px;
+    padding: 14px 27px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #e8a4c5, #b99be8);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(180,130,180,0.2);
+    transition: transform 0.3s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+#hugMessage {
+    min-height: 35px;
+    margin-top: 20px;
+    color: #b36d99;
+    font-size: 19px;
+    font-style: italic;
+}
+
+.floating {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(-115vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 28px;
+    color: #ad8ba8;
+    font-size: 13px;
+}
+
+@media(max-width: 480px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    .card {
+        padding: 30px 17px;
+    }
+
+    .message {
+        font-size: 15px;
+        padding: 23px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="small-hearts">♡ 💗 ♡</div>
+
+<div class="flower">🌷</div>
+
+<h1>For Olorato</h1>
+
+<div class="subtitle">
+A little reminder that you are not alone.
+</div>
+
+<div class="message">
+
+<p>
+BAD THINGS HAPPEN. THEY ARE OUTSIDE OF OUR CONTROL.
+WHICH IS WHY WE GOTTA DO THE MOST WITH WHAT WE HAVE.
+REALITY CAN BE HUMBLING BUT LIFE IS WHAT YOU MAKE IT.
+<br><br>
+
+I WOULD SPEND ETERNITY STILL DISCOVERING NEW WAYS
+TO BLOW YOUR MIND AND SEE THAT PRETTY SMILE OF YOURS.
+<br><br>
+
+I PRAY TO GOD YOU ARE WELL, WITH A PEACE OF MIND
+AND IF IT'S IN ALIGNMENT WITH HIS WILL,
+I WILL ALWAYS BE HERE FOR YOU.
+</p>
+
+</div>
+
+<div class="signature">
+Sending you warmth, love and endless hugs. ❤️
+</div>
+
+<button onclick="sendHug()">
+🫂 Tap here for a hug
+</button>
+<br>
+
+<button onclick="playMusic()">
+♫ Play our song
+</button>
+
+<button onclick="pauseMusic()">
+⏸ Pause music
+</button>
+
+<audio id="backgroundMusic" loop>
+    <source src="assets/comfort-song.mp3" type="audio/mpeg">
+</audio>
+<div id="hugMessage"></div>
+
+<div class="flower">🌸</div>
+
+<div class="footer">
+You deserve peace, happiness and beautiful days ahead. 💗
+<br><br>
+With love ❤️
+</div>
+
+</div>
+</div>
+
+<script>
+
+// Floating hearts and hugs
+
+const decorations = ["❤️", "💕", "💗", "🫂", "♡", "🌸", "✨"];
+
+function createDecoration() {
+    const item = document.createElement("div");
+
+    item.className = "floating";
+    item.innerHTML =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (18 + Math.random() * 20) + "px";
+    item.style.animationDuration = (6 + Math.random() * 5) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => {
+        item.remove();
+    }, 11000);
+}
+
+setInterval(createDecoration, 700);
+
+// Hug button
+
+function sendHug() {
+    const messages = [
+        "🫂 Sending you the warmest hug!",
+        "❤️ One little hug, with so much love.",
+        "💕 You deserve a moment of peace.",
+        "🫂 Consider this a virtual bear hug!",
+        "🌷 May tomorrow bring you a little more peace.",
+        "❤️ You don't have to figure everything out today."
+    ];
+
+    const randomMessage =
+        messages[Math.floor(Math.random() * messages.length)];
+
+    document.getElementById("hugMessage").innerHTML =
+        randomMessage;
+
+    // Extra hearts when the button is clicked
+    for (let i = 0; i < 12; i++) {
+        setTimeout(createDecoration, i * 100);
+    }
+}
+// Background music controls
+
+const music = document.getElementById("backgroundMusic");
+
+function playMusic() {
+    music.play();
+}
+
+function pauseMusic() {
+    music.pause();
+}
+</script>
+
+</body>
+</html>
